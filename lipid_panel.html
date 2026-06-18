@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Lipid Panel, Explained</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDEFEA;
+    --card:#FCFCFA;
+    --ink:#1C2A26;
+    --muted:#5C6B64;
+    --faint:#8A968F;
+    --accent:#1F5E50;
+    --good:#5E9A7C;
+    --good-soft:#E2EDE6;
+    --watch:#C2913A;
+    --watch-soft:#F1E7D2;
+    --high:#C76152;
+    --high-soft:#F3DED9;
+    --line:#DBDFD7;
+    --shadow:0 1px 2px rgba(28,42,38,.04),0 10px 30px rgba(28,42,38,.05);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px;}
+
+  /* ---------- Header ---------- */
+  header{padding:64px 0 8px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent);font-weight:500;margin-bottom:18px;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;font-size:clamp(34px,7vw,52px);
+    line-height:1.05;margin:0 0 18px;letter-spacing:-.01em;
+  }
+  .lede{font-size:18px;color:var(--muted);max-width:60ch;margin:0;}
+
+  /* ---------- Verdict ---------- */
+  .verdict{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:30px 28px;margin:40px 0 14px;box-shadow:var(--shadow);
+  }
+  .verdict-tag{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--good);
+    background:var(--good-soft);padding:6px 12px;border-radius:99px;margin-bottom:18px;
+  }
+  .verdict-tag .dot{width:8px;height:8px;border-radius:50%;background:var(--good);}
+  .verdict h2{
+    font-family:'Fraunces',serif;font-weight:600;font-size:26px;
+    margin:0 0 12px;line-height:1.2;letter-spacing:-.01em;
+  }
+  .verdict p{margin:0 0 14px;color:var(--muted);font-size:16px;}
+  .verdict p:last-of-type{margin-bottom:0;}
+  .verdict strong{color:var(--ink);font-weight:600;}
+
+  /* ---------- Risk dial ---------- */
+  .dial{margin:26px 0 6px;}
+  .dial-track{
+    position:relative;height:12px;border-radius:99px;
+    background:linear-gradient(90deg,var(--good) 0%,var(--good) 30%,var(--watch) 55%,var(--high) 100%);
+  }
+  .dial-needle{
+    position:absolute;top:50%;left:26%;width:3px;height:30px;
+    background:var(--ink);border-radius:2px;transform:translate(-50%,-50%);
+    box-shadow:0 0 0 4px var(--card);
+  }
+  .dial-labels{
+    display:flex;justify-content:space-between;margin-top:14px;
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.05em;
+    text-transform:uppercase;color:var(--faint);
+  }
+  .dial-labels span.active{color:var(--ink);font-weight:600;}
+
+  /* ---------- Summary columns ---------- */
+  .summary{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 8px;}
+  .sum-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;box-shadow:var(--shadow);}
+  .sum-card h3{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;
+    text-transform:uppercase;margin:0 0 14px;font-weight:600;
+    display:flex;align-items:center;gap:8px;
+  }
+  .sum-good h3{color:var(--good);}
+  .sum-watch h3{color:var(--watch);}
+  .sum-card ul{margin:0;padding:0;list-style:none;}
+  .sum-card li{
+    font-size:14.5px;color:var(--ink);padding:8px 0;border-top:1px solid var(--line);
+    display:flex;gap:9px;align-items:baseline;
+  }
+  .sum-card li:first-child{border-top:none;padding-top:0;}
+  .sum-card li::before{content:"";flex:0 0 6px;height:6px;border-radius:50%;margin-top:8px;}
+  .sum-good li::before{background:var(--good);}
+  .sum-watch li::before{background:var(--watch);}
+  .sum-card li b{font-weight:600;}
+
+  /* ---------- Legend ---------- */
+  .legend{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px 22px;margin:14px 0 8px;box-shadow:var(--shadow);
+  }
+  .legend h4{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:600;}
+  .legend-row{display:flex;flex-wrap:wrap;gap:18px 26px;}
+  .leg{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--muted);}
+  .leg .sw{width:26px;height:9px;border-radius:99px;}
+  .leg .mk{width:3px;height:16px;background:var(--ink);border-radius:2px;}
+  .leg .tk{width:0;height:16px;border-left:2px dashed var(--faint);}
+
+  /* ---------- Sections ---------- */
+  .section{margin:54px 0 0;}
+  .section-head{margin-bottom:22px;}
+  .section-num{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent);
+    letter-spacing:.12em;font-weight:500;
+  }
+  .section-head h2{
+    font-family:'Fraunces',serif;font-weight:600;font-size:28px;
+    margin:8px 0 8px;letter-spacing:-.01em;
+  }
+  .section-head p{margin:0;color:var(--muted);font-size:15.5px;max-width:62ch;}
+
+  /* ---------- Metric card ---------- */
+  .metric{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:24px 24px 22px;margin-bottom:14px;box-shadow:var(--shadow);
+  }
+  .metric-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;}
+  .metric-name{font-weight:600;font-size:17px;}
+  .metric-target{
+    display:block;font-family:'IBM Plex Mono',monospace;font-weight:400;
+    font-size:12px;color:var(--faint);margin-top:3px;letter-spacing:.02em;
+  }
+  .metric-readout{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;justify-content:flex-end;}
+  .metric-value{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;}
+  .metric-unit{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--faint);}
+  .chip{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;
+    letter-spacing:.04em;text-transform:uppercase;padding:5px 10px;border-radius:99px;white-space:nowrap;
+  }
+  .chip-good{background:var(--good-soft);color:#3f7459;}
+  .chip-watch{background:var(--watch-soft);color:#9a6f1f;}
+  .chip-high{background:var(--high-soft);color:#a8463a;}
+
+  /* ---------- Gauge ---------- */
+  .gauge{position:relative;margin:24px 0 12px;height:14px;}
+  .gauge-track{display:flex;height:14px;border-radius:99px;overflow:hidden;}
+  .seg{height:100%;}
+  .seg.good{background:var(--good);}
+  .seg.watch{background:var(--watch);}
+  .seg.high{background:var(--high);}
+  .marker{
+    position:absolute;top:-6px;height:26px;width:3px;background:var(--ink);
+    border-radius:2px;transform:translateX(-50%);box-shadow:0 0 0 3px var(--card);z-index:2;
+  }
+  .target{
+    position:absolute;top:-4px;height:22px;border-left:2px dashed rgba(28,42,38,.45);
+    transform:translateX(-50%);z-index:1;
+  }
+  .target-lbl{
+    position:absolute;top:24px;transform:translateX(-50%);
+    font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--faint);
+    letter-spacing:.04em;white-space:nowrap;
+  }
+  .metric-explain{margin:26px 0 0;font-size:15px;color:var(--muted);}
+  .metric-explain b{color:var(--ink);font-weight:600;}
+
+  /* pattern chip gauge */
+  .pattern-gauge{display:flex;gap:10px;margin:22px 0 6px;}
+  .pat{flex:1;text-align:center;padding:14px 8px;border-radius:12px;border:1.5px solid var(--line);font-family:'IBM Plex Mono',monospace;}
+  .pat .pat-l{font-size:20px;font-weight:600;display:block;}
+  .pat .pat-d{font-size:11px;color:var(--faint);letter-spacing:.03em;margin-top:4px;display:block;}
+  .pat.on-good{border-color:var(--good);background:var(--good-soft);}
+  .pat.on-good .pat-l{color:#3f7459;}
+
+  /* ---------- Footnote ---------- */
+  .note{
+    background:var(--ink);color:#E7ECE8;border-radius:18px;
+    padding:30px 30px;margin:54px 0 70px;
+  }
+  .note h3{font-family:'Fraunces',serif;font-weight:600;font-size:20px;margin:0 0 12px;color:#fff;}
+  .note p{margin:0 0 12px;font-size:14.5px;color:#B9C5BE;line-height:1.65;}
+  .note p:last-child{margin-bottom:0;}
+  .note strong{color:#fff;font-weight:600;}
+
+  @media(max-width:560px){
+    .summary{grid-template-columns:1fr;}
+    header{padding:46px 0 4px;}
+    .metric-readout{justify-content:flex-start;width:100%;}
+  }
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="reveal">
+    <div class="eyebrow">Advanced Lipid Panel · Plain-language explainer</div>
+    <h1>Your heart numbers, decoded</h1>
+    <p class="lede">A full cholesterol and cardiac-risk panel, translated out of lab-speak. Each number is shown on a simple green / amber / red scale, with what it means and how much it actually matters.</p>
+  </header>
+
+  <!-- VERDICT -->
+  <div class="verdict reveal">
+    <div class="verdict-tag"><span class="dot"></span>Bottom line: mostly reassuring</div>
+    <h2>This is not a dangerous report — it's a good panel with one thing to keep an eye on.</h2>
+    <p>Most of this panel is in genuinely good shape: <strong>strong protective cholesterol, low inflammation, healthy triglycerides, and no major inherited risk</strong>. Those are the markers that protect arteries, and several of them are excellent.</p>
+    <p>The one consistent theme worth attention is the <strong>number of LDL particles</strong> circulating, which sits above the ideal range. Think of it as a "worth addressing" flag, not a "something is wrong right now" alarm. It's a slow, long-term, and very manageable risk factor — the kind of thing you discuss and nudge in the right direction, not an emergency.</p>
+
+    <div class="dial">
+      <div class="dial-track"><div class="dial-needle"></div></div>
+      <div class="dial-labels">
+        <span class="active">Low</span>
+        <span>Moderate</span>
+        <span>High</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary">
+    <div class="sum-card sum-good reveal">
+      <h3>Working in your favor</h3>
+      <ul>
+        <li><span><b>HDL 93</b> — protective "good" cholesterol, very high</span></li>
+        <li><span><b>Triglycerides 48</b> — excellent, healthy metabolism</span></li>
+        <li><span><b>Ratio 2.5</b> — well inside the safe zone</span></li>
+        <li><span><b>Inflammation low</b> — arteries don't look irritated</span></li>
+        <li><span><b>Lp(a) 27</b> — no major inherited risk</span></li>
+        <li><span><b>Pattern A</b> — larger, less-harmful LDL particles</span></li>
+      </ul>
+    </div>
+    <div class="sum-card sum-watch reveal">
+      <h3>Worth a closer look</h3>
+      <ul>
+        <li><span><b>LDL particle number 1,529</b> — the standout, in the high range</span></li>
+        <li><span><b>ApoB 100</b> — same story, particle headcount elevated</span></li>
+        <li><span><b>LDL 129</b> — mildly above target</span></li>
+        <li><span><b>Non-HDL 143</b> — just over the line</span></li>
+        <li><span><b>Small &amp; medium LDL</b> — moderately elevated</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend reveal">
+    <h4>How to read the bars below</h4>
+    <div class="legend-row">
+      <div class="leg"><span class="sw" style="background:var(--good)"></span>Optimal</div>
+      <div class="leg"><span class="sw" style="background:var(--watch)"></span>Borderline / moderate</div>
+      <div class="leg"><span class="sw" style="background:var(--high)"></span>High</div>
+      <div class="leg"><span class="mk"></span>Your value</div>
+      <div class="leg"><span class="tk"></span>Target line</div>
+    </div>
+  </div>
+
+  <!-- Sections render here -->
+  <div id="sections"></div>
+
+  <!-- NOTE -->
+  <div class="note reveal">
+    <h3>A few honest caveats</h3>
+    <p>This page explains what the numbers mean in everyday language — it is <strong>an explainer, not medical advice, and not a diagnosis</strong>. The colored zones use common reference ranges; your lab's exact cutoffs and the right reading for you depend on your full history, age, family history, and other factors.</p>
+    <p>The useful move is to <strong>bring these results to your cardiologist</strong>. The particle count (LDL-P / ApoB) is the natural thing to ask about — whether it's worth acting on, and if so, whether that means diet and lifestyle changes, repeat testing, or medication. None of this needs to happen today.</p>
+  </div>
+
+</div>
+
+<script>
+const metrics = {
+  section1: {
+    num:"Section 01",
+    title:"Standard cholesterol panel",
+    intro:"The basic numbers a routine checkup reports. On their own a couple look high — but the fuller picture below explains why that's misleading.",
+    items:[
+      {name:"Total cholesterol", value:236, display:"236", unit:"mg/dL", target:"Target under 200", status:"Above range", tone:"watch",
+       min:120, max:280, marker:236, mark:200,
+       zones:[{to:200,t:"good"},{to:240,t:"watch"},{to:280,t:"high"}],
+       text:"Every cholesterol-carrying particle added together, good and bad. It's a blunt number — a high total can come simply from having a lot of the <b>good</b> kind, which is mostly what's happening here. It looks worse than the real risk."},
+      {name:"LDL — the \u201cbad\u201d cholesterol", value:129, display:"129", unit:"mg/dL", target:"Target under 100", status:"Above target", tone:"watch",
+       min:50, max:200, marker:129, mark:100,
+       zones:[{to:100,t:"good"},{to:160,t:"watch"},{to:200,t:"high"}],
+       text:"The cholesterol that gets deposited into artery walls and forms plaque — the classic \u201cbad\u201d number. <b>Mildly elevated</b>: not alarming, but above where you'd ideally want it. One of the two things worth attention."},
+      {name:"HDL — the \u201cgood\u201d cholesterol", value:93, display:"93", unit:"mg/dL", target:"Target over 49 · higher is better", status:"Optimal", tone:"good",
+       min:20, max:110, marker:93, mark:49,
+       zones:[{to:40,t:"high"},{to:49,t:"watch"},{to:110,t:"good"}],
+       text:"The cleanup crew that carries excess cholesterol away from artery walls back to the liver. Higher is protective, and <b>93 is high in a good way</b> — one of the best numbers on this panel."},
+      {name:"Triglycerides", value:48, display:"48", unit:"mg/dL", target:"Target under 150", status:"Optimal", tone:"good",
+       min:0, max:250, marker:48, mark:150,
+       zones:[{to:150,t:"good"},{to:200,t:"watch"},{to:250,t:"high"}],
+       text:"Fat circulating in the blood, closely tied to diet, weight, sugar, and alcohol. A low number points to <b>good metabolic health</b>. Excellent here."},
+      {name:"Cholesterol ratio (total \u00f7 HDL)", value:2.5, display:"2.5", unit:"", target:"Target under 5.0", status:"Excellent", tone:"good",
+       min:1, max:7, marker:2.5, mark:5,
+       zones:[{to:3.5,t:"good"},{to:5,t:"watch"},{to:7,t:"high"}],
+       text:"A single number weighing the bad against the good — often a better quick snapshot than the total alone. At <b>2.5 it's well inside the safe zone</b>, a sign the protective cholesterol is doing a lot of work."},
+      {name:"Non-HDL cholesterol", value:143, display:"143", unit:"mg/dL", target:"Target under 130", status:"Slightly high", tone:"watch",
+       min:80, max:220, marker:143, mark:130,
+       zones:[{to:130,t:"good"},{to:160,t:"watch"},{to:220,t:"high"}],
+       text:"The total minus the good HDL — in other words, all the potentially artery-clogging cholesterol lumped together. A more complete \u201cbad cholesterol\u201d figure than LDL alone. <b>Just slightly over the line</b>, consistent with the mildly high LDL."}
+    ]
+  },
+  section2:{
+    num:"Section 02",
+    title:"Particle count — the advanced view",
+    intro:"This section counts particles instead of measuring cholesterol weight. Two people can have identical LDL cholesterol but very different particle numbers — and the count tracks real risk more closely. This is where the main finding lives.",
+    items:[
+      {name:"LDL particle number", value:1529, display:"1,529", unit:"nmol/L", target:"Target under 1,138", status:"High", tone:"high",
+       min:500, max:2000, marker:1529, mark:1138,
+       zones:[{to:1138,t:"good"},{to:1350,t:"watch"},{to:2000,t:"high"}],
+       text:"How many LDL particles are actually circulating — the <b>\u201cnumber of trucks on the road,\u201d</b> regardless of how full each one is. In the high range. More particles means more chances to lodge in artery walls. <b>This is the standout item to discuss.</b>"},
+      {name:"ApoB", value:100, display:"100", unit:"mg/dL", target:"Target under 90", status:"Elevated", tone:"watch",
+       min:50, max:150, marker:100, mark:90,
+       zones:[{to:90,t:"good"},{to:120,t:"watch"},{to:150,t:"high"}],
+       text:"Every artery-clogging particle carries exactly one ApoB protein, so this is essentially a <b>direct headcount of all the bad particles</b> in one number — many cardiologists call it the best single risk marker. Moderately elevated: the same story as the particle number, measured a different way."},
+      {name:"Small LDL particles", value:205, display:"205", unit:"nmol/L", target:"Target under 142", status:"Moderate", tone:"watch",
+       min:50, max:350, marker:205, mark:142,
+       zones:[{to:142,t:"good"},{to:250,t:"watch"},{to:350,t:"high"}],
+       text:"Small, dense LDL are the troublemakers — they slip into artery walls more easily than large ones. <b>Moderately up.</b>"},
+      {name:"Medium LDL particles", value:275, display:"275", unit:"nmol/L", target:"Target under 215", status:"Moderate", tone:"watch",
+       min:100, max:450, marker:275, mark:215,
+       zones:[{to:215,t:"good"},{to:350,t:"watch"},{to:450,t:"high"}],
+       text:"The same idea, mid-sized particles. Moderately elevated — <b>consistent with simply having more LDL particles overall.</b>"},
+      {name:"Large HDL particles", value:8316, display:"8,316", unit:"nmol/L", target:"Target over 6,729 · higher is better", status:"Optimal", tone:"good",
+       min:3000, max:10000, marker:8316, mark:6729,
+       zones:[{to:5000,t:"high"},{to:6729,t:"watch"},{to:10000,t:"good"}],
+       text:"The most protective form of the good cholesterol. <b>Comfortably high</b> — and the reason the HDL works as well as it does."},
+      {name:"LDL particle size — peak", value:222.4, display:"222.4", unit:"\u00c5", target:"Target over 222.9 · higher is better", status:"Borderline", tone:"watch",
+       min:200, max:240, marker:222.4, mark:222.9,
+       zones:[{to:215,t:"high"},{to:222.9,t:"watch"},{to:240,t:"good"}],
+       text:"The precise size of the most common LDL particle. A hair below the optimal cutoff — <b>essentially right on the line</b>, consistent with Pattern A. A very minor point."}
+    ],
+    pattern:{name:"LDL pattern", value:"A", target:"Pattern A (larger, fluffier) is favorable", status:"Favorable",
+      text:"A single grade for LDL particle size. <b>Pattern A means mostly larger, fluffier, less-dangerous particles</b>; Pattern B would mean small and dense. Landing on A takes some of the edge off the elevated particle counts."}
+  },
+  section3:{
+    num:"Section 03",
+    title:"Inflammation & inherited risk",
+    intro:"How irritated the arteries are, plus the genetic risk you're largely born with. Plaque becomes dangerous mainly when it's inflamed — so these numbers are about whether trouble is actively brewing.",
+    items:[
+      {name:"hs-CRP", value:0.5, display:"0.5", unit:"mg/L", target:"Target under 1.0", status:"Low — good", tone:"good",
+       min:0, max:5, marker:0.5, mark:1,
+       zones:[{to:1,t:"good"},{to:3,t:"watch"},{to:5,t:"high"}],
+       text:"General inflammation in the body, including the artery walls. Plaque turns dangerous mainly when inflamed, so a low number is good news — <b>the arteries don't look irritated.</b>"},
+      {name:"Lp-PLA2", value:122, display:"122", unit:"nmol/min/mL", target:"Target 123 or under", status:"Optimal", tone:"good",
+       min:60, max:200, marker:122, mark:123,
+       zones:[{to:123,t:"good"},{to:151,t:"watch"},{to:200,t:"high"}],
+       text:"A more specific marker of inflammation <b>right inside the artery walls</b>. Just under the cutoff — optimal, but close to the line, so worth tracking over time."},
+      {name:"Lipoprotein(a)", value:27, display:"27", unit:"nmol/L", target:"Target under 75", status:"Low — good", tone:"good",
+       min:0, max:200, marker:27, mark:75,
+       zones:[{to:75,t:"good"},{to:125,t:"watch"},{to:200,t:"high"}],
+       text:"An inherited, mostly fixed risk particle — largely set at birth and barely responsive to lifestyle. A low number means <b>this particular inherited risk is not present</b>. Genuinely good, and worth knowing once since it rarely changes."}
+    ]
+  }
+};
+
+function pct(v,min,max){return Math.max(0,Math.min(100,((v-min)/(max-min))*100));}
+
+function gaugeHTML(m){
+  let prev=m.min, segs="";
+  m.zones.forEach(z=>{
+    const w=((z.to-prev)/(m.max-m.min))*100;
+    segs+=`<div class="seg ${z.t}" style="width:${w}%"></div>`;
+    prev=z.to;
+  });
+  const mk=pct(m.marker,m.min,m.max);
+  const tk=pct(m.mark,m.min,m.max);
+  return `<div class="gauge" role="img" aria-label="${m.name}: ${m.display} ${m.unit}, ${m.status}">
+    <div class="gauge-track">${segs}</div>
+    <div class="target" style="left:${tk}%"></div>
+    <div class="target-lbl" style="left:${tk}%">target</div>
+    <div class="marker" style="left:${mk}%"></div>
+  </div>`;
+}
+
+function metricHTML(m){
+  return `<div class="metric reveal">
+    <div class="metric-head">
+      <div><span class="metric-name">${m.name}</span><span class="metric-target">${m.target}</span></div>
+      <div class="metric-readout">
+        <span class="metric-value">${m.display}</span>
+        ${m.unit?`<span class="metric-unit">${m.unit}</span>`:""}
+        <span class="chip chip-${m.tone}">${m.status}</span>
+      </div>
+    </div>
+    ${gaugeHTML(m)}
+    <p class="metric-explain">${m.text}</p>
+  </div>`;
+}
+
+function patternHTML(p){
+  return `<div class="metric reveal">
+    <div class="metric-head">
+      <div><span class="metric-name">${p.name}</span><span class="metric-target">${p.target}</span></div>
+      <div class="metric-readout"><span class="chip chip-good">${p.status}</span></div>
+    </div>
+    <div class="pattern-gauge">
+      <div class="pat on-good"><span class="pat-l">A</span><span class="pat-d">larger · safer</span></div>
+      <div class="pat"><span class="pat-l">B</span><span class="pat-d">small · dense</span></div>
+    </div>
+    <p class="metric-explain">${p.text}</p>
+  </div>`;
+}
+
+function sectionHTML(s){
+  let body=s.items.map(metricHTML).join("");
+  if(s.pattern){
+    // place pattern card before the particle-size card for nicer flow
+    const parts=s.items.map(metricHTML);
+    parts.splice(s.items.length-1,0,patternHTML(s.pattern));
+    body=parts.join("");
+  }
+  return `<div class="section">
+    <div class="section-head reveal">
+      <div class="section-num">${s.num}</div>
+      <h2>${s.title}</h2>
+      <p>${s.intro}</p>
+    </div>
+    ${body}
+  </div>`;
+}
+
+const root=document.getElementById("sections");
+root.innerHTML=[metrics.section1,metrics.section2,metrics.section3].map(sectionHTML).join("");
+
+// reveal on scroll
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
